@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.5px;
+  color: #DCD7DB;
+}
+
+p {
+  font-family: 'Open Sans', sans-serif;
+  color: rgba(220, 215, 219, 0.85);
+}
+
+/* Heading scale to mirror landing hero vibe */
+h1 { font-size: 3rem; line-height: 1.05; }
+h2 { font-size: 2.25rem; line-height: 1.1; }
+h3 { font-size: 1.5rem; line-height: 1.15; }
+
+/* Dark theme utility for consistent body text */
+body { color: rgba(220, 215, 219, 0.9); }
+
+/* Aurora animation for Tailwind v4 inline theme */
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from { background-position: 50% 50%, 50% 50%; }
+    to   { background-position: 350% 50%, 350% 50%; }
+  }
+}
+
+/* Fallback: ensure keyframes exist globally as well */
+@keyframes aurora {
+  from { background-position: 50% 50%, 50% 50%, 50% 50%; }
+  to   { background-position: 350% 50%, 350% 50%, 350% 50%; }
+}

@@ -1,0 +1,479 @@
+/* Main Container */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 2rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Subtle custom aurora background (CSS-only, no shadcn dependency) */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(700px 480px at 15% -10%, rgba(74, 144, 226, 0.18), transparent 60%),
+      radial-gradient(600px 420px at 85% 0%, rgba(220, 215, 219, 0.14), transparent 60%),
+      radial-gradient(800px 560px at 50% 110%, rgba(91, 160, 242, 0.12), transparent 60%);
+    background-repeat: no-repeat;
+    background-size: 180% 180%, 180% 180%, 180% 180%;
+    filter: blur(14px);
+    animation: auroraMove 48s ease-in-out infinite alternate;
+    mix-blend-mode: screen;
+}
+
+@keyframes auroraMove {
+    0%   { background-position: 0% 50%, 120% 50%, 50% 100%; }
+    50%  { background-position: 120% 50%, -20% 50%, 50% 100%; }
+    100% { background-position: 240% 50%, 100% 50%, 50% 100%; }
+}
+
+/* Animated radial glow (very slow) */
+@keyframes slowGlowMove {
+    0% { background-position: 50% 120px; }
+    50% { background-position: 48% 150px; }
+    100% { background-position: 50% 120px; }
+}
+
+/* Subtle pulsing glow (no movement) */
+@keyframes slowGlowPulse {
+    0% { opacity: 0.25; }
+    50% { opacity: 0.35; }
+    100% { opacity: 0.25; }
+}
+
+/* Pricing Section */
+.pricing-section {
+    padding: 4rem 0 6rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+/* Pricing Header */
+.pricing-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 768px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pricing-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.5px;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #DCD7DB;
+}
+
+.pricing-description {
+    font-size: 1.25rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Billing Toggle */
+.billing-toggle {
+    display: inline-flex;
+    background: rgba(29, 32, 67, 0.5);
+    border-radius: 50px;
+    padding: 4px;
+    position: relative;
+    border: 1px solid rgba(220, 215, 219, 0.15);
+}
+
+.toggle-btn {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(220, 215, 219, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.toggle-btn.active {
+    background: rgba(13, 15, 31, 0.85);
+    color: #DCD7DB;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.save-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #22c55e;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Pricing Cards Container */
+.pricing-cards-container {
+    width: 100%;
+}
+
+.pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* Pricing Card */
+.pricing-card {
+    background: rgba(29, 32, 67, 0.2);
+    border: 1px solid rgba(220, 215, 219, 0.12);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+    background: rgba(29, 32, 67, 0.3);
+    border-color: rgba(220, 215, 219, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.pricing-card.highlighted {
+    border-color: rgba(220, 215, 219, 0.25);
+    transform: scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.pricing-card.highlighted:hover {
+    transform: scale(1.05) translateY(-4px);
+}
+
+.pricing-card.current-plan {
+    opacity: 0.9;
+}
+
+/* Popular Badge */
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #4A90E2 0%, #5BA0F2 100%);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Card Content */
+.card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.plan-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #DCD7DB;
+    margin-bottom: 1rem;
+}
+
+.plan-price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #DCD7DB;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+/* Ensure the Pro card price is high-contrast white */
+.pricing-card.highlighted .plan-price { color: #ffffff; }
+.pricing-card.highlighted .price-period { color: rgba(255, 255, 255, 0.9); }
+
+.price-period {
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(220, 215, 219, 0.7);
+}
+
+.plan-description {
+    font-size: 1rem;
+    color: rgba(220, 215, 219, 0.9);
+    margin-bottom: 0;
+}
+
+.yearly-savings {
+    background: rgba(255, 215, 0, 0.08);
+    color: #f5d742;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+/* Buttons */
+.plan-button {
+    width: 100%;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    margin-bottom: 2rem;
+}
+
+.plan-button.outline {
+    background: transparent;
+    color: #DCD7DB;
+    border: 1px solid rgba(220, 215, 219, 0.25);
+}
+
+.plan-button.outline:hover:not(:disabled) {
+    background: #f3f4f6;
+}
+
+.plan-button.primary {
+    background: #4A90E2;
+    color: white;
+    border: 1px solid rgba(220, 215, 219, 0.25);
+}
+
+.plan-button.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.35);
+}
+
+.plan-button.current {
+    background: #e5e7eb;
+    color: #666;
+    border: 2px solid #e5e7eb;
+    cursor: default;
+}
+
+.plan-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.plan-button.loading {
+    position: relative;
+}
+
+.plan-button.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Pro Features Header */
+.pro-features-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.features-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Features List */
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #666;
+}
+
+.feature-item.pro {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+.feature-item.disabled {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.check-icon {
+    width: 20px;
+    height: 20px;
+    color: #22c55e;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.check-icon.pro {
+    color: #667eea;
+}
+
+.x-icon {
+    width: 20px;
+    height: 20px;
+    color: #ef4444;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Pricing Footer */
+.pricing-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(220, 215, 219, 0.15);
+}
+
+.pricing-footer p {
+    color: #666;
+    font-size: 0.875rem;
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: 4rem 0;
+    width: 100%;
+    background: transparent;
+    margin-top: 4rem;
+}
+
+.faq-title {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.5px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #DCD7DB;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    padding: 2rem;
+    background: rgba(29, 32, 67, 0.2);
+    border: 1px solid rgba(220, 215, 219, 0.12);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: #4A90E2;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.faq-question {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #DCD7DB;
+    margin-bottom: 0.75rem;
+}
+
+.faq-answer {
+    color: rgba(220, 215, 219, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pricing-title {
+        font-size: 2rem;
+    }
+
+    .pricing-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .pricing-card.highlighted {
+        transform: none;
+    }
+
+    .pricing-card.highlighted:hover {
+        transform: translateY(-4px);
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toggle-btn {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    .plan-price {
+        font-size: 2.5rem;
+    }
+
+    .save-badge {
+        position: static;
+        margin-left: 0.5rem;
+        display: inline-block;
+    }
+}
