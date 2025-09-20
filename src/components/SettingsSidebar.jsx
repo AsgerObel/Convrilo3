@@ -20,30 +20,6 @@ function Row({ label, children, hint }) {
   );
 }
 
-// Glass pill variants (used for Images only)
-function SectionPill({ children }) {
-  return (
-    <div className="px-6 pb-6">
-      <div className="flex flex-col gap-[2.6rem]">{children}</div>
-    </div>
-  );
-}
-
-function RowPill({ label, children, hint, className = '', innerClassName = '' }) {
-  return (
-    <div className={['w-[70%] mx-auto rounded-[12px] border-[2px] border-white/25 bg-white/8 px-8 py-6 text-[13px] text-white/90 font-[\'Bebas_Neue\'] font-medium tracking-wide transition hover:bg-white/10 first:mt-5 last:mb-3 overflow-hidden shadow-[0_12px_40px_-18px_rgba(0,0,0,0.5)]', className].join(' ')}>
-      <div className={["mx-auto w-[96%]", innerClassName].join(' ')}>
-        <div className="flex items-center justify-between gap-2">
-          <span className="mb-1 text-[13px] font-medium tracking-wide text-white/80">{label}</span>
-          {hint ? <span className="text-[11px] text-white/60">{hint}</span> : null}
-        </div>
-        <div className="mt-3 flex items-center gap-3">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const Select = ({ value, onChange, options, className = '' }) => (
   <select
@@ -90,59 +66,110 @@ function SettingsSidebar({ category = 'images', settings, onChange }) {
 
   if (category === 'images') {
     return (
-      <div className="flex h-full min-h-[620px] flex-col gap-4 overflow-y-auto overflow-x-hidden px-4 pt-16 pb-2">
-        <SectionPill>
-          <h2 className="text-white/95 text-2xl font-semibold mb-6 text-center mt-48">Image Tools</h2>
-          <RowPill label="Convert">
-            <div className="w-full">
-              <Select
+      <div className="flex h-full min-h-[620px] flex-col overflow-y-auto overflow-x-hidden p-6">
+        {/* Modern card container */}
+        <div className="rounded-2xl border border-white/8 bg-white/5 p-6 backdrop-blur-sm shadow-[0_4px_6px_rgba(0,0,0,0.1)]">
+          <h2 className="text-[28px] font-bold text-white/95 mb-7 text-left">Image Tools</h2>
+
+          <div className="flex flex-col gap-5">
+            {/* Convert Section */}
+            <div className="flex flex-col gap-2">
+              <label className="text-sm font-medium text-white/80">Convert</label>
+              <select
+                className="w-full h-11 rounded-lg border border-white/10 bg-white/8 px-3 text-sm text-white/95 outline-none transition-all duration-200 hover:bg-white/10 focus:ring-2 focus:ring-pink-500/40 focus:border-pink-500/40 appearance-none cursor-pointer"
                 value={settings?.format ?? 'webp'}
                 onChange={set('format')}
-                options={[
-                  { value: 'jpg', label: 'JPG' },
-                  { value: 'png', label: 'PNG' },
-                  { value: 'webp', label: 'WEBP' },
-                ]}
+              >
+                <option value="jpg">JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WEBP</option>
+              </select>
+            </div>
+
+            {/* Compression Section */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium text-white/80">Compression</label>
+                <span className="text-sm font-semibold text-pink-400">{settings?.quality ?? 80}%</span>
+              </div>
+              <input
+                type="range"
+                min={1}
+                max={100}
+                value={settings?.quality ?? 80}
+                onChange={set('quality')}
+                className="w-full h-1.5 rounded-full bg-white/10 appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gradient-to-r [&::-webkit-slider-thumb]:from-pink-500 [&::-webkit-slider-thumb]:to-purple-500 [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
               />
             </div>
-          </RowPill>
-          {/* Compression: plain label + slider (no container) */}
-          <div className="mx-auto w-[70%]">
-            <div className="mx-auto w-[96%] flex items-center justify-between">
-              <span className="text-[13px] font-medium tracking-wide text-white/80">Compression</span>
-              <span className="text-[11px] text-white/60">{`${settings?.quality ?? 80}%`}</span>
+
+            {/* Resize Section */}
+            <div className="flex flex-col gap-2">
+              <label className="text-sm font-medium text-white/80">Resize (px)</label>
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  placeholder="Width"
+                  value={settings?.width ?? ''}
+                  onChange={set('width')}
+                  className="w-full h-11 rounded-lg border border-white/10 bg-white/8 px-3 text-sm text-white/95 placeholder-white/40 outline-none transition-all duration-200 hover:bg-white/10 focus:ring-2 focus:ring-pink-500/40 focus:border-pink-500/40"
+                />
+                <input
+                  type="text"
+                  placeholder="Height"
+                  value={settings?.height ?? ''}
+                  onChange={set('height')}
+                  className="w-full h-11 rounded-lg border border-white/10 bg-white/8 px-3 text-sm text-white/95 placeholder-white/40 outline-none transition-all duration-200 hover:bg-white/10 focus:ring-2 focus:ring-pink-500/40 focus:border-pink-500/40"
+                />
+              </div>
             </div>
-            <div className="mx-auto w-[96%] mt-2">
-              <Slider value={settings?.quality ?? 80} min={1} max={100} onChange={set('quality')} />
-            </div>
-          </div>
-          <RowPill label="Resize (px)">
-            <div className="grid w-full grid-cols-2 gap-2.5">
-              <Input placeholder="W" value={settings?.width ?? ''} onChange={set('width')} />
-              <Input placeholder="H" value={settings?.height ?? ''} onChange={set('height')} />
-            </div>
-          </RowPill>
-          <RowPill label="Crop preset" innerClassName="rounded-lg bg-white/5 p-4">
-            <div className="w-full">
-              <Select
+
+            {/* Crop Preset Section */}
+            <div className="flex flex-col gap-2">
+              <label className="text-sm font-medium text-white/80">Crop preset</label>
+              <select
+                className="w-full h-11 rounded-lg border border-white/10 bg-white/8 px-3 text-sm text-white/95 outline-none transition-all duration-200 hover:bg-white/10 focus:ring-2 focus:ring-pink-500/40 focus:border-pink-500/40 appearance-none cursor-pointer"
                 value={settings?.crop ?? 'none'}
                 onChange={set('crop')}
-                options={[
-                  { value: 'none', label: 'None' },
-                  { value: '1:1', label: 'Square 1:1' },
-                  { value: '4:5', label: 'Portrait 4:5' },
-                  { value: '16:9', label: '16:9' },
-                ]}
-              />
+              >
+                <option value="none">None</option>
+                <option value="1:1">Square 1:1</option>
+                <option value="4:5">Portrait 4:5</option>
+                <option value="16:9">16:9</option>
+              </select>
             </div>
-          </RowPill>
-          <RowPill label="Remove background">
-            <input type="checkbox" checked={!!settings?.bgRemove} onChange={set('bgRemove')} className="accent-white/90" />
-          </RowPill>
-          <RowPill label="SVG → PNG/JPG">
-            <input type="checkbox" checked={!!settings?.svgConvert} onChange={set('svgConvert')} className="accent-white/90" />
-          </RowPill>
-        </SectionPill>
+
+            {/* Toggle Options */}
+            <div className="flex flex-col gap-4 pt-2">
+              {/* Remove Background Toggle */}
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium text-white/80">Remove background</label>
+                <label className="relative inline-flex cursor-pointer items-center">
+                  <input
+                    type="checkbox"
+                    checked={!!settings?.bgRemove}
+                    onChange={set('bgRemove')}
+                    className="peer sr-only"
+                  />
+                  <div className="peer h-7 w-[52px] rounded-full bg-white/10 after:absolute after:start-[3px] after:top-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white/60 after:transition-all after:duration-200 peer-checked:bg-gradient-to-r peer-checked:from-pink-500 peer-checked:to-purple-500 peer-checked:after:translate-x-[26px] peer-checked:after:bg-white"></div>
+                </label>
+              </div>
+
+              {/* SVG Convert Toggle */}
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium text-white/80">SVG → PNG/JPG</label>
+                <label className="relative inline-flex cursor-pointer items-center">
+                  <input
+                    type="checkbox"
+                    checked={!!settings?.svgConvert}
+                    onChange={set('svgConvert')}
+                    className="peer sr-only"
+                  />
+                  <div className="peer h-7 w-[52px] rounded-full bg-white/10 after:absolute after:start-[3px] after:top-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white/60 after:transition-all after:duration-200 peer-checked:bg-gradient-to-r peer-checked:from-pink-500 peer-checked:to-purple-500 peer-checked:after:translate-x-[26px] peer-checked:after:bg-white"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
